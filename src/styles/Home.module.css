@@ -1,168 +1,240 @@
 .page {
-  --gray-rgb: 0, 0, 0;
-  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
-  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-
-  display: grid;
-  grid-template-rows: 20px 1fr 20px;
-  align-items: center;
-  justify-items: center;
-  min-height: 100svh;
-  padding: 80px;
-  gap: 64px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 4rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: radial-gradient(circle at top left, #f8fafc 0%, #e2e8f0 40%, #cbd5f5 100%);
   font-family: var(--font-geist-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  .page {
-    --gray-rgb: 255, 255, 255;
-    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
-    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-  }
-}
-
 .main {
+  width: min(760px, 100%);
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  grid-row-start: 2;
+  gap: 1.5rem;
+  padding: 2.75rem;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 32px 60px rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
-.main ol {
-  font-family: var(--font-geist-mono);
-  padding-left: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 24px;
-  letter-spacing: -0.01em;
-  list-style-position: inside;
-}
-
-.main li:not(:last-of-type) {
-  margin-bottom: 8px;
-}
-
-.main code {
-  font-family: inherit;
-  background: var(--gray-alpha-100);
-  padding: 2px 4px;
-  border-radius: 4px;
+.badge {
+  align-self: flex-start;
+  font-size: 0.85rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
 }
 
-.ctas {
-  display: flex;
-  gap: 16px;
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.1;
+  color: #0f172a;
 }
 
-.ctas a {
-  appearance: none;
-  border-radius: 128px;
-  height: 48px;
-  padding: 0 20px;
-  border: none;
-  border: 1px solid transparent;
+.lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #475569;
+  max-width: 52ch;
+}
+
+.mathfield {
+  width: 100%;
+}
+
+.mathfield :global(math-field) {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid #d4dff9;
+  background: #f8fbff;
+  font-size: 1.2rem;
+  box-shadow: inset 0 1px 2px rgba(37, 99, 235, 0.08);
   transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.mathfield :global(math-field:focus-within) {
+  border-color: #2563eb;
+  box-shadow:
+    inset 0 1px 2px rgba(37, 99, 235, 0.12),
+    0 0 0 3px rgba(37, 99, 235, 0.18);
+  background: #ffffff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #2563eb, #4c1d95);
+  color: #ffffff;
   cursor: pointer;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.24);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 3px;
+}
+
+.hint {
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+.output {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: 500;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.04);
 }
 
-a.primary {
-  background: var(--foreground);
-  color: var(--background);
-  gap: 8px;
+.outputTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #0f172a;
 }
 
-a.secondary {
-  border-color: var(--gray-alpha-200);
-  min-width: 158px;
+.outputValue {
+  display: block;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-geist-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  word-break: break-word;
 }
 
-.footer {
-  grid-row-start: 3;
-  display: flex;
-  gap: 24px;
+.outputNote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475569;
 }
 
-.footer a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer img {
-  flex-shrink: 0;
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-
-  .footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-}
-
-@media (max-width: 600px) {
+@media (prefers-color-scheme: dark) {
   .page {
-    padding: 32px;
-    padding-bottom: 80px;
+    background: radial-gradient(circle at top, #0f172a 0%, #1e293b 60%, #111827 100%);
   }
 
   .main {
-    align-items: center;
+    background: #0f172a;
+    border-color: rgba(100, 116, 139, 0.35);
+    box-shadow: 0 28px 60px rgba(2, 6, 23, 0.6);
   }
 
-  .main ol {
-    text-align: center;
+  .badge {
+    background: rgba(96, 165, 250, 0.15);
+    color: #93c5fd;
   }
 
-  .ctas {
-    flex-direction: column;
+  .title {
+    color: #e2e8f0;
   }
 
-  .ctas a {
-    font-size: 14px;
-    height: 40px;
-    padding: 0 16px;
+  .lead {
+    color: #cbd5f5;
   }
 
-  a.secondary {
-    min-width: auto;
+  .mathfield :global(math-field) {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #e2e8f0;
   }
 
-  .footer {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+  .mathfield :global(math-field:focus-within) {
+    background: rgba(15, 23, 42, 0.98);
+    border-color: #60a5fa;
+    box-shadow:
+      inset 0 1px 2px rgba(96, 165, 250, 0.18),
+      0 0 0 3px rgba(37, 99, 235, 0.35);
+  }
+
+  .button {
+    background: linear-gradient(135deg, #2563eb, #a855f7);
+    box-shadow: 0 16px 30px rgba(79, 70, 229, 0.35);
+  }
+
+  .hint {
+    color: #94a3b8;
+  }
+
+  .output {
+    border-color: rgba(96, 165, 250, 0.25);
+    background: rgba(15, 23, 42, 0.65);
+  }
+
+  .outputTitle {
+    color: #f1f5f9;
+  }
+
+  .outputValue {
+    background: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+  }
+
+  .outputNote {
+    color: #cbd5f5;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 640px) {
+  .page {
+    padding: 3rem 1.25rem;
+  }
+
+  .main {
+    padding: 2.25rem;
+    border-radius: 20px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hint {
+    text-align: center;
   }
 }

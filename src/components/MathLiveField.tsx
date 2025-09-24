@@ -133,7 +133,7 @@ export function MathLiveField({
       const field = new MathfieldElement({
         smartMode: false,
         removeExtraneousParentheses: false,
-        mathModeSpace: "space",
+        // mathModeSpace: "space",
       });
 
       mathfieldRef.current = field;
@@ -148,8 +148,14 @@ export function MathLiveField({
             handler(field.getValue("latex"));
           }
         }
-        if (event.key === " ") {
-          field.insert("space");
+        if (
+          event.key === " " ||
+          event.code === "Space" ||
+          event.key === "Spacebar"
+        ) {
+          event.preventDefault();
+          field.insert("\\;");
+          // mf.insert("\\quad");
         }
       };
 
